@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift 🎁</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    margin-top:100px;
+}
+
+h1,h2{
+    color:white;
+    text-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+button{
+    padding:12px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    margin:10px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+#giftPage,
+#finalPage{
+    display:none;
+}
+
+img{
+    width:320px;
+    max-width:90%;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.message{
+    margin:20px;
+    padding:15px;
+    font-size:18px;
+    color:white;
+    font-weight:bold;
+    line-height:1.8;
+    text-shadow:2px 2px 8px rgba(0,0,0,0.4);
+    font-family:'Trebuchet MS',sans-serif;
+}
+
+.title{
+    font-size:30px;
+    color:white;
+    text-shadow:0 0 15px #ff4d6d;
+}
+
+.heart{
+    position:absolute;
+    font-size:30px;
+    animation:float 4s linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-700px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="homePage">
+    <h1>🎁 Birthday Gift 🎁</h1>
+    <button onclick="openGift()">Open Gift</button>
+</div>
+
+<div class="container" id="giftPage">
+    <h2>Do You Want To Open Your Gift? ❤️</h2>
+
+    <button onclick="showFinal()">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<div class="container" id="finalPage">
+
+    <img src="https://i.postimg.cc/hjV4LYZZ/file-000000004c8c72098cbb4b3205ee8014.png" alt="Photo">
+
+    <div class="message">
+
+        <div class="title">
+            🎉 Happy Birthday My Dear Madam 🎉
+        </div>
+
+        <br>
+
+        Naa Epaiyu Uh kudatha irupe Angel 💖<br>
+
+        Enna Aanalu Unna Avlo Easya la Vida Mate ❤️<br><br>
+
+        Love You Diyana 🫂🫀💋🔐🌍
+
+    </div>
+
+</div>
+
+<script>
+
+function openGift(){
+    document.getElementById("homePage").style.display="none";
+    document.getElementById("giftPage").style.display="block";
+}
+
+const noBtn=document.getElementById("noBtn");
+
+function moveBtn(){
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
+    noBtn.style.top=Math.random()*(window.innerHeight-100)+"px";
+}
+
+noBtn.addEventListener("click",moveBtn);
+noBtn.addEventListener("touchstart",moveBtn);
+
+function showFinal(){
+
+    document.getElementById("giftPage").style.display="none";
+    document.getElementById("finalPage").style.display="block";
+
+    setInterval(()=>{
+
+        const heart=document.createElement("div");
+
+        heart.className="heart";
+
+        heart.innerHTML="🤍";
+
+        heart.style.left=Math.random()*window.innerWidth+"px";
+
+        heart.style.top=window.innerHeight+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+
+    },250);
+}
+
+</script>
+
+</body>
+</html>
